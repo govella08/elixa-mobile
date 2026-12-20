@@ -1,0 +1,21 @@
+/** Elixa's colours (same as the web app): navy and amber. */
+export const C = {
+    navy: "#201C56",
+    navySoft: "#2C2670",
+    amber: "#F59E0B",
+    amberSoft: "#FEF3C7",
+    indigo: "#4F46E5",
+    indigoSoft: "#EEF2FF",
+    bg: "#F8FAFC",
+    card: "#FFFFFF",
+    line: "#E2E8F0",
+    lineSoft: "#F1F5F9",
+    text: "#0F172A",
+    muted: "#64748B",
+    faint: "#94A3B8",
+    good: "#059669",
+    goodSoft: "#ECFDF5",
+    warn: "#D97706",
+    bad: "#DC2626",
+    badSoft: "#FEF2F2",
+};

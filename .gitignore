@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# files set aside during the rebuild
+_to_delete/
