@@ -141,8 +141,8 @@ export default function Results() {
                 {error && <ErrorText>{error}</ErrorText>}
                 <Animated.View entering={FadeInDown.delay(700).springify()} style={{ gap: 10 }}>
                     <View style={{ flexDirection: "row", gap: 10 }}>
-                        {!reviewing && <Button label={t("Retry this quiz")} variant="amber" busy={retrying} onPress={retry} style={{ flex: 1 }} />}
-                        <Button label={t("Browse more quizzes")} onPress={() => router.push(`/levels/${data.levelSlug}/${data.subjectSlug}`)} style={{ flex: 1 }} />
+                        {!reviewing && <Button label={t("Retry")} variant="amber" busy={retrying} onPress={retry} style={{ flex: 1 }} />}
+                        <Button label={t("Browse more")} onPress={() => router.push(`/levels/${data.levelSlug}/${data.subjectSlug}`)} style={{ flex: 1 }} />
                     </View>
                     <Button label={reviewing ? t("Hide answers") : t("Review answers")} variant="quiet" onPress={() => setReviewing((r) => !r)} />
                 </Animated.View>

@@ -6,6 +6,7 @@ import { Card, Loading, Screen, st } from "@/components/ui";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import { api, errorMessage } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
+import { useChildMode } from "@/lib/childMode";
 import { openManual } from "@/lib/help";
 import { useT } from "@/lib/i18n";
 import { usePlanLabel } from "@/lib/plan";
@@ -21,6 +22,7 @@ type Profile = {
 export default function ProfileTab() {
     const t = useT();
     const signOut = useAuthStore((s) => s.signOut);
+    const childMode = useChildMode((s) => !!s.active);
     const planLabel = usePlanLabel();
     const { data, isLoading, refetch, isRefetching } = useQuery<Profile>({ queryKey: ["profile"], queryFn: async () => (await api.get("/api/mobile/profile")).data });
 
@@ -103,12 +105,16 @@ export default function ProfileTab() {
                     </Pressable>
                 ))}
             </Card>
-            <Pressable onPress={async () => { await signOut(); router.replace("/"); }} style={{ padding: 14, alignItems: "center" }}>
-                <Text style={{ color: C.indigo, fontWeight: "800" }}>{t("Sign out")}</Text>
-            </Pressable>
-            <Pressable onPress={deleteAccount} style={{ padding: 8, alignItems: "center" }}>
-                <Text style={{ color: C.bad, fontSize: 13 }}>{t("Delete my account")}</Text>
-            </Pressable>
+            {!childMode && (
+                <>
+                <Pressable onPress={async () => { await signOut(); router.replace("/"); }} style={{ padding: 14, alignItems: "center" }}>
+                    <Text style={{ color: C.indigo, fontWeight: "800" }}>{t("Sign out")}</Text>
+                </Pressable>
+                <Pressable onPress={deleteAccount} style={{ padding: 8, alignItems: "center" }}>
+                    <Text style={{ color: C.bad, fontSize: 13 }}>{t("Delete my account")}</Text>
+                </Pressable>
+                </>
+            )}
         </Screen>
     );
 }

@@ -7,6 +7,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useAuthStore } from "@/lib/auth";
 import { loadLocale } from "@/lib/i18n";
+import { useChildMode } from "@/lib/childMode";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -18,7 +19,7 @@ export default function RootLayout() {
     const loading = useAuthStore((s) => s.loading);
 
     useEffect(() => {
-        void Promise.all([loadLocale(), useAuthStore.getState().loadUser()]);
+        void Promise.all([loadLocale(), useChildMode.getState().load(), useAuthStore.getState().loadUser()]);
     }, []);
 
     useEffect(() => {

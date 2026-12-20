@@ -1,5 +1,7 @@
 import type { ColorValue } from "react-native";
+import { View } from "react-native";
 import { Tabs } from "expo-router";
+import { ChildModeBar } from "@/components/ChildModeBar";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
@@ -8,11 +10,13 @@ import { C } from "@/lib/theme";
 type IconName = keyof typeof Ionicons.glyphMap;
 const icon = (name: IconName) => ({ color, size }: { color: ColorValue; size: number }) => <Ionicons name={name} size={size} color={color as string} />;
 
-/** The student app: Dashboard, Browse, Reading, Self-test (college and university only), Leaderboard, Profile. */
+/** The student app (with the child-mode bar on top when a parent handed over the phone): Dashboard, Browse, Reading, Self-test (college and university only), Leaderboard, Profile. */
 export default function StudentTabs() {
     const t = useT();
     const higherEd = useAuthStore((s) => !!s.user?.educationLevel?.isHigherEd);
     return (
+        <View style={{ flex: 1 }}>
+        <ChildModeBar />
         <Tabs
             screenOptions={{
                 headerShown: false,
@@ -29,5 +33,6 @@ export default function StudentTabs() {
             <Tabs.Screen name="leaderboard" options={{ title: t("Leaderboard"), tabBarIcon: icon("trophy") }} />
             <Tabs.Screen name="profile" options={{ title: t("Profile"), tabBarIcon: icon("person") }} />
         </Tabs>
+        </View>
     );
 }
