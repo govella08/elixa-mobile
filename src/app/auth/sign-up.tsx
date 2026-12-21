@@ -7,6 +7,8 @@ import { Button, ErrorText, Field, Loading, Pill, Screen, st } from "@/component
 import { api, errorMessage } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
+import { AuthHeader } from "@/components/AuthHeader";
+import { C } from "@/lib/theme";
 
 type Levels = { levels: { id: string; name: string }[]; grades: { id: string; name: string; educationLevelId: string }[] };
 
@@ -41,12 +43,14 @@ export default function SignUp() {
     }
 
     return (
-        <Screen title={t("Create a student account")}>
+        <Screen dark>
+            <AuthHeader compact />
+            <Text style={[st.title, { color: "#fff", textAlign: "center" }]}>{t("Create a student account")}</Text>
             <Field label={t("Full name")} value={name} onChangeText={setName} autoComplete="name" />
             <Field label={t("Email address")} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
             <Field label={t("Password (at least 6 characters)")} value={password} onChangeText={setPassword} secureTextEntry autoComplete="new-password" />
 
-            <Text style={st.label}>{t("Your level")}</Text>
+            <Text style={[st.label, { color: C.faint, fontWeight: "500" }]}>{t("Your level")}</Text>
             {isLoading ? <Loading /> : (
                 <View style={[st.row, { flexWrap: "wrap" }]}>
                     {data?.levels.map((l) => <Pill key={l.id} label={l.name} active={levelId === l.id} onPress={() => { setLevelId(l.id); setGradeId(null); }} />)}
@@ -54,7 +58,7 @@ export default function SignUp() {
             )}
             {grades.length > 0 && (
                 <Animated.View entering={FadeIn} style={{ gap: 8 }}>
-                    <Text style={st.label}>{t("Your class")}</Text>
+                    <Text style={[st.label, { color: C.faint, fontWeight: "500" }]}>{t("Your class")}</Text>
                     <View style={[st.row, { flexWrap: "wrap" }]}>
                         {grades.map((g) => <Pill key={g.id} label={g.name} active={gradeId === g.id} onPress={() => setGradeId(g.id)} />)}
                     </View>

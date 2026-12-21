@@ -9,6 +9,7 @@ export type User = {
     name: string | null;
     email: string | null;
     phone?: string | null;
+    image?: string | null;
     role: Role;
     xp: number;
     streak: number;

@@ -29,10 +29,10 @@ export default function PinPad({ onDone, busy, error }: { onDone: (pin: string) 
         <View style={{ alignItems: "center", gap: 18, marginTop: 8 }}>
             <Animated.View style={[{ flexDirection: "row", gap: 14 }, style]}>
                 {[0, 1, 2, 3].map((i) => (
-                    <View key={i} style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: i < pin.length ? C.navy : C.line }} />
+                    <View key={i} style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: i < pin.length ? C.amber : C.line }} />
                 ))}
             </Animated.View>
-            {busy ? <ActivityIndicator color={C.navy} /> : error ? <Text style={{ color: C.bad, textAlign: "center" }}>{error}</Text> : <View style={{ height: 20 }} />}
+            {busy ? <ActivityIndicator color={C.amber} /> : error ? <Text style={{ color: C.bad, textAlign: "center" }}>{error}</Text> : <View style={{ height: 20 }} />}
             <View style={{ width: 270, flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 12 }}>
                 {["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].map((k) =>
                     k === "" ? <View key="blank" style={{ width: 78, height: 64 }} /> : (

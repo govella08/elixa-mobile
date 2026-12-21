@@ -11,7 +11,7 @@ import { api, errorMessage } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 import { phoneLast4, useChildMode } from "@/lib/childMode";
 import { useLocaleStore, useT } from "@/lib/i18n";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Detail = {
     child: { id: string; name: string | null; image: string | null; xp: number; streak: number; educationLevel: { name: string } | null; gradeLevel: { name: string } | null };
@@ -72,7 +72,7 @@ export default function ChildDetail() {
                     { label: t("Passed"), value: String(data.stats.passedCount) },
                 ].map((s, i) => (
                     <Card key={s.label} index={i} style={{ width: "30%", flexGrow: 1, alignItems: "center", paddingVertical: 12 }}>
-                        <Text style={{ fontSize: 17, fontWeight: "900", color: C.navy }}>{s.value}</Text>
+                        <Text style={{ fontSize: 17, fontFamily: F.heading, color: C.navy }}>{s.value}</Text>
                         <Text style={st.small}>{s.label}</Text>
                     </Card>
                 ))}
@@ -106,7 +106,7 @@ export default function ChildDetail() {
                         <Text style={st.name} numberOfLines={1}>{a.quizTitle}</Text>
                         <Text style={st.small}>{a.subject} · {new Date(a.completedAt).toLocaleDateString(locale === "sw" ? "sw-TZ" : "en-GB", { day: "numeric", month: "short" })}</Text>
                     </View>
-                    <Text style={{ fontSize: 17, fontWeight: "900", color: a.passed ? C.good : C.bad }}>{a.score ?? 0}%</Text>
+                    <Text style={{ fontSize: 17, fontFamily: F.heading, color: a.passed ? C.good : C.bad }}>{a.score ?? 0}%</Text>
                 </Card>
             ))}
 
@@ -114,7 +114,7 @@ export default function ChildDetail() {
                 <SafeAreaView style={{ flex: 1, backgroundColor: C.navy, padding: 24, gap: 16 }}>
                     <Pressable onPress={() => setPinFor(false)} hitSlop={10}><Text style={{ color: "#C7D2FE", fontWeight: "700" }}>✕ {t("Cancel")}</Text></Pressable>
                     <View style={{ gap: 6, marginTop: 20 }}>
-                        <Text style={{ color: "#fff", fontSize: 22, fontWeight: "900" }}>{t("Choose a parent PIN")}</Text>
+                        <Text style={{ color: "#fff", fontSize: 22, fontFamily: F.heading }}>{t("Choose a parent PIN")}</Text>
                         <Text style={{ color: "#C7D2FE" }}>{t("Pick 4 digits your child doesn't know. You'll need them to switch back.")}</Text>
                     </View>
                     <PinPad onDone={(pin) => handOver(pin)} busy={busy} error={error} />

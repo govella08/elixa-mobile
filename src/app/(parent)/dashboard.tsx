@@ -4,12 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { Button, Card, Loading, Screen, st } from "@/components/ui";
 import { ChildAvatar } from "@/components/ChildAvatar";
+import { BellButton } from "@/components/BellButton";
 import { api } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 import { openManual } from "@/lib/help";
 import { useLocaleStore, useT } from "@/lib/i18n";
 import { usePlanLabel } from "@/lib/plan";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Child = { id: string; name: string | null; image: string | null; xp: number; streak: number; attemptCount: number; educationLevel: string | null; gradeLevel: string | null };
 type Dashboard = {
@@ -37,12 +38,13 @@ export default function ParentDashboard() {
 
     return (
         <Screen back={false} onRefresh={() => void refetch()} refreshing={isRefetching}>
-            <View style={[st.row, { justifyContent: "space-between" }]}>
+            <View style={[st.row, { justifyContent: "space-between", alignItems: "flex-start" }]}>
                 <View style={{ flex: 1 }}>
-                    <Text style={st.title}>{t("Hi {name}!", { name: (user?.name ?? "").split(" ")[0] })}</Text>
+                    <Text style={{ fontSize: 14, color: C.muted }}>{t("Welcome back,")}</Text>
+                    <Text style={st.title}>{t("{name}! 👋", { name: (user?.name ?? "").split(" ")[0] })}</Text>
                     <Text style={st.small}>{t("Here's how your children are doing.")}</Text>
                 </View>
-                <Pressable onPress={() => router.push("/notifications")} hitSlop={10} style={{ padding: 8 }}><Text style={{ fontSize: 22 }}>🔔</Text></Pressable>
+                <BellButton />
             </View>
             {planLabel && (
                 <Pressable onPress={() => router.push("/plans")} style={{ alignSelf: "flex-start", backgroundColor: user?.plan?.tier === "FREE" ? C.indigoSoft : C.amberSoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 }}>
@@ -53,7 +55,7 @@ export default function ParentDashboard() {
             {isLoading ? <Loading /> : !data ? null : data.children.length === 0 ? (
                 <Card style={{ backgroundColor: C.navy, borderColor: "transparent", gap: 10 }}>
                     <Text style={{ fontSize: 34 }}>👨‍👩‍👧</Text>
-                    <Text style={{ fontSize: 18, fontWeight: "900", color: "#fff" }}>{t("Add your first child")}</Text>
+                    <Text style={{ fontSize: 18, fontFamily: F.heading, color: "#fff" }}>{t("Add your first child")}</Text>
                     <Text style={{ color: "#C7D2FE", lineHeight: 20 }}>{t("Create an account for your child, or link one they already have. Then follow every quiz they take.")}</Text>
                     <Button label={t("Add a child")} variant="amber" onPress={() => router.push("/parent/add-child")} />
                 </Card>
@@ -96,7 +98,7 @@ export default function ParentDashboard() {
                                 <Text style={st.name} numberOfLines={1}>{a.quizTitle}</Text>
                                 <Text style={st.small}>{a.childName} · {a.subject} · {new Date(a.completedAt).toLocaleDateString(locale === "sw" ? "sw-TZ" : "en-GB", { day: "numeric", month: "short" })}</Text>
                             </View>
-                            <Text style={{ fontSize: 17, fontWeight: "900", color: a.passed ? C.good : C.bad }}>{a.score ?? 0}%</Text>
+                            <Text style={{ fontSize: 17, fontFamily: F.heading, color: a.passed ? C.good : C.bad }}>{a.score ?? 0}%</Text>
                         </Card>
                     ))}
                 </>

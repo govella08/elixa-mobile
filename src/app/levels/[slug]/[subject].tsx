@@ -5,7 +5,7 @@ import { Card, Loading, Screen, st } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useT } from "@/lib/i18n";
 import { subjectEmoji } from "@/lib/subjectIcon";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 import { DifficultyBadge } from "@/components/DifficultyBadge";
 
 type Quiz = {
@@ -41,7 +41,7 @@ export default function SubjectScreen() {
         <Card key={q.id} index={i} onPress={q.comingSoon ? undefined : () => router.push(`/quiz/${q.slug}`)} style={q.comingSoon ? { opacity: 0.85 } : undefined}>
             <View style={[st.row, { justifyContent: "space-between" }]}>
                 <Text style={[st.name, { flex: 1 }]}>{q.title}</Text>
-                {q.bestScore !== null && <Text style={{ fontWeight: "900", color: q.bestScore >= 50 ? C.good : C.bad }}>{q.bestScore}%</Text>}
+                {q.bestScore !== null && <Text style={{ fontFamily: F.heading, color: q.bestScore >= 50 ? C.good : C.bad }}>{q.bestScore}%</Text>}
             </View>
             <View style={[st.row, { flexWrap: "wrap" }]}>
                 <DifficultyBadge level={q.difficulty} />

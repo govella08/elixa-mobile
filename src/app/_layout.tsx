@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useFonts, Baloo2_600SemiBold, Baloo2_700Bold, Baloo2_800ExtraBold } from "@expo-google-fonts/baloo-2";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
@@ -17,14 +18,19 @@ const queryClient = new QueryClient({
 
 export default function RootLayout() {
     const loading = useAuthStore((s) => s.loading);
+    // Baloo 2 for headings. If the fonts fail to load, the app carries on with the system font.
+    const [fontsLoaded, fontError] = useFonts({ Baloo2_600SemiBold, Baloo2_700Bold, Baloo2_800ExtraBold });
+    const fontsReady = fontsLoaded || !!fontError;
 
     useEffect(() => {
         void Promise.all([loadLocale(), useChildMode.getState().load(), useAuthStore.getState().loadUser()]);
     }, []);
 
     useEffect(() => {
-        if (!loading) SplashScreen.hideAsync().catch(() => {});
-    }, [loading]);
+        if (!loading && fontsReady) SplashScreen.hideAsync().catch(() => {});
+    }, [loading, fontsReady]);
+
+    if (!fontsReady) return null;
 
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>

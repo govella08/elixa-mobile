@@ -7,6 +7,7 @@ import { Button, Card, ErrorText, Field, Screen, st } from "@/components/ui";
 import { api, errorCode } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
+import { AuthHeader } from "@/components/AuthHeader";
 import { PHONE_ERRORS } from "@/lib/phoneErrors";
 import { C } from "@/lib/theme";
 
@@ -78,7 +79,7 @@ export default function PhoneAuth() {
 
     if (sentTo) {
         return (
-            <Screen title={title}>
+            <Screen dark title={title}>
                 <Animated.Text entering={FadeIn} style={st.small}>
                     {mode === "signin" ? t("If {phone} has an Elixa account, we've sent it a 6-digit code.", { phone: sentTo }) : t("We've sent a 6-digit code to {phone}.", { phone: sentTo })}
                 </Animated.Text>
@@ -100,23 +101,25 @@ export default function PhoneAuth() {
                 <ErrorText>{error}</ErrorText>
                 <Button label={t("Continue")} busy={busy} disabled={code.length !== 6} onPress={() => verify(code)} />
                 <View style={[st.row, { justifyContent: "space-between", marginTop: 6 }]}>
-                    <Text onPress={() => { setSentTo(null); setError(null); }} style={{ color: C.indigo, fontWeight: "700" }}>{t("← Change number")}</Text>
-                    {wait > 0 ? <Text style={st.small}>{t("Resend in {s}s", { s: wait })}</Text> : <Text onPress={send} style={{ color: C.indigo, fontWeight: "700" }}>{t("Resend code")}</Text>}
+                    <Text onPress={() => { setSentTo(null); setError(null); }} style={{ color: C.amber, fontWeight: "700" }}>{t("← Change number")}</Text>
+                    {wait > 0 ? <Text style={st.small}>{t("Resend in {s}s", { s: wait })}</Text> : <Text onPress={send} style={{ color: C.amber, fontWeight: "700" }}>{t("Resend code")}</Text>}
                 </View>
             </Screen>
         );
     }
 
     return (
-        <Screen title={title}>
+        <Screen dark>
+            <AuthHeader compact />
+            <Text style={[st.title, { color: "#fff", textAlign: "center" }]}>{title}</Text>
             <Text style={st.small}>{mode === "signup" ? t("Create your free account with your phone number.") : t("Sign in with the phone number you registered.")}</Text>
             {mode === "signup" && <Field label={t("Full name")} value={name} onChangeText={setName} autoComplete="name" />}
             {mode === "signup" && role === "TEACHER" && <SchoolPicker value={school} onChange={setSchool} />}
             <View style={{ gap: 6 }}>
-                <Text style={st.label}>{t("Phone number")}</Text>
+                <Text style={[st.label, { color: C.faint, fontWeight: "500" }]}>{t("Phone number")}</Text>
                 <View style={[st.row, { gap: 0 }]}>
-                    <View style={{ paddingHorizontal: 14, paddingVertical: 14, backgroundColor: C.lineSoft, borderTopLeftRadius: 14, borderBottomLeftRadius: 14, borderWidth: 1, borderColor: C.line, borderRightWidth: 0 }}>
-                        <Text style={{ fontWeight: "800", color: C.navy }}>🇹🇿 +255</Text>
+                    <View style={{ paddingHorizontal: 14, paddingVertical: 14, backgroundColor: C.navySoft, borderTopLeftRadius: 14, borderBottomLeftRadius: 14, borderWidth: 1, borderColor: C.navyLine, borderRightWidth: 0, justifyContent: "center" }}>
+                        <Text style={{ fontWeight: "800", color: "#fff" }}>🇹🇿 +255</Text>
                     </View>
                     <Field value={phone} onChangeText={setPhone} placeholder={t("712 345 678")} keyboardType="phone-pad" autoComplete="tel" maxLength={13} containerStyle={{ flex: 1 }} style={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }} />
                 </View>
@@ -129,20 +132,20 @@ export default function PhoneAuth() {
                 {role === "SCHOOL_ADMIN" ? (
                     <>
                         <Text style={st.small}>{t("Is your school new to Elixa?")}</Text>
-                        <Text onPress={() => router.push("/auth/school-register")} style={{ color: C.indigo, fontWeight: "800" }}>{t("Register your school")}</Text>
+                        <Text onPress={() => router.push("/auth/school-register")} style={{ color: C.amber, fontWeight: "800" }}>{t("Register your school")}</Text>
                     </>
                 ) : mode === "signin" ? (
                     <>
                         <Text style={st.small}>{t("New to Elixa?")}</Text>
-                        <Text onPress={() => { setMode("signup"); setError(null); }} style={{ color: C.indigo, fontWeight: "800" }}>{t("Create an account")}</Text>
+                        <Text onPress={() => { setMode("signup"); setError(null); }} style={{ color: C.amber, fontWeight: "800" }}>{t("Create an account")}</Text>
                     </>
                 ) : (
                     <>
                         <Text style={st.small}>{t("Already have an account?")}</Text>
-                        <Text onPress={() => { setMode("signin"); setError(null); }} style={{ color: C.indigo, fontWeight: "800" }}>{t("Sign in")}</Text>
+                        <Text onPress={() => { setMode("signin"); setError(null); }} style={{ color: C.amber, fontWeight: "800" }}>{t("Sign in")}</Text>
                     </>
                 )}
-                <Text onPress={() => router.push("/auth/sign-in")} style={{ color: C.muted, fontSize: 13, marginTop: 8 }}>{t("Use email and password instead")}</Text>
+                <Text onPress={() => router.push("/auth/sign-in")} style={{ color: C.faint, fontSize: 13, marginTop: 8 }}>{t("Use email and password instead")}</Text>
             </View>
         </Screen>
     );
@@ -165,7 +168,7 @@ function SchoolPicker({ value, onChange }: { value: School | null; onChange: (s:
                     <Text style={st.name}>{value.name}</Text>
                     {value.address ? <Text style={st.small}>{value.address}</Text> : null}
                 </View>
-                <Text onPress={() => onChange(null)} style={{ color: C.indigo, fontWeight: "700" }}>{t("Change")}</Text>
+                <Text onPress={() => onChange(null)} style={{ color: C.amber, fontWeight: "700" }}>{t("Change")}</Text>
             </Card>
         );
     }

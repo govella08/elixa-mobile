@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, Loading, Screen, st } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useT } from "@/lib/i18n";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Login = { name: string; studentCode: string; loginPin: string; qrDataUrl: string };
 
@@ -25,11 +25,11 @@ export default function LoginCard() {
                 <View style={{ flexDirection: "row", gap: 24 }}>
                     <View style={{ alignItems: "center" }}>
                         <Text style={{ color: "#A5B4FC", fontSize: 12 }}>{t("Student code")}</Text>
-                        <Text style={{ color: "#fff", fontSize: 24, fontWeight: "900", letterSpacing: 2 }}>{data.studentCode}</Text>
+                        <Text style={{ color: "#fff", fontSize: 24, fontFamily: F.heading, letterSpacing: 2 }}>{data.studentCode}</Text>
                     </View>
                     <View style={{ alignItems: "center" }}>
                         <Text style={{ color: "#A5B4FC", fontSize: 12 }}>{t("PIN")}</Text>
-                        <Text style={{ color: C.amber, fontSize: 24, fontWeight: "900", letterSpacing: 4 }}>{data.loginPin}</Text>
+                        <Text style={{ color: C.amber, fontSize: 24, fontFamily: F.heading, letterSpacing: 4 }}>{data.loginPin}</Text>
                     </View>
                 </View>
             </Card>

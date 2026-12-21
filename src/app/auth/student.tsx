@@ -8,6 +8,7 @@ import PinPad from "@/components/PinPad";
 import { api, errorCode } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
+import { AuthHeader } from "@/components/AuthHeader";
 import { C } from "@/lib/theme";
 
 type Step =
@@ -45,7 +46,7 @@ export default function StudentEntry() {
 
     if (step.kind === "pin") {
         return (
-            <Screen title={t("Hi {name}!", { name: step.label })}>
+            <Screen dark title={t("Hi {name}!", { name: step.label })}>
                 <Text style={st.small}>{t("Enter your 4-digit PIN")}</Text>
                 <PinPad busy={busy} error={error} onDone={(pin) => signIn({ classCode: step.code, userId: step.userId, pin })} />
                 <Button variant="quiet" label={t("That's not me")} onPress={() => { setError(null); setStep({ kind: "pickName", code: step.code }); }} />
@@ -55,7 +56,7 @@ export default function StudentEntry() {
 
     if (step.kind === "classCode") {
         return (
-            <Screen title={t("Enter class code")}>
+            <Screen dark title={t("Enter class code")}>
                 <Text style={st.small}>{t("Type the code your teacher gave your class")}</Text>
                 <Field value={code} onChangeText={(v) => setCode(v.toUpperCase())} placeholder={t("e.g. AB12CD")} autoCapitalize="characters" autoCorrect={false} maxLength={12} style={{ fontSize: 22, letterSpacing: 4, textAlign: "center", fontWeight: "800" }} />
                 <Button label={t("Continue")} disabled={code.trim().length < 4} onPress={() => setStep({ kind: "pickName", code: code.trim() })} />
@@ -65,7 +66,7 @@ export default function StudentEntry() {
 
     if (step.kind === "myCode") {
         return (
-            <Screen title={t("My Elixa code")}>
+            <Screen dark title={t("My Elixa code")}>
                 <Text style={st.small}>{t("The code and PIN on your login card")}</Text>
                 <Field value={studentCode} onChangeText={(v) => setStudentCode(v.toUpperCase())} placeholder={t("Elixa code")} autoCapitalize="characters" autoCorrect={false} maxLength={16} style={{ fontSize: 20, letterSpacing: 3, textAlign: "center", fontWeight: "800" }} />
                 {studentCode.trim().length >= 4 && (
@@ -85,7 +86,9 @@ export default function StudentEntry() {
         { emoji: "✨", title: t("Create a student account"), hint: t("Secondary or college student without a card?"), go: () => router.push("/auth/sign-up") },
     ];
     return (
-        <Screen title={t("Choose how to enter Elixa")}>
+        <Screen dark>
+            <AuthHeader compact />
+            <Text style={[st.title, { color: "#fff", textAlign: "center" }]}>{t("Choose how to enter Elixa")}</Text>
             {options.map((o, i) => (
                 <Card key={o.title} index={i} onPress={o.go} style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
                     <Text style={{ fontSize: 28 }}>{o.emoji}</Text>
@@ -109,7 +112,7 @@ function PickName({ code, onBack, onPick }: { code: string; onBack: () => void; 
         retry: false,
     });
     return (
-        <Screen title={data?.className ?? t("Tap your name")}>
+        <Screen dark title={data?.className ?? t("Tap your name")}>
             {isLoading ? <Loading /> : error || !data ? (
                 <>
                     <ErrorText>{t("We couldn't find a class with code {code}.", { code })}</ErrorText>

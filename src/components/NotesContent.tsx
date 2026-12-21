@@ -1,5 +1,5 @@
 import { Text, View, type TextStyle } from "react-native";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 /**
  * Shows notes stored as the web editor's small HTML tag set (p, div, br, strong/b, em/i, u, s/strike,
@@ -63,7 +63,7 @@ function parse(html: string): Block[] {
 }
 
 const BLOCK: Record<Block["kind"], TextStyle> = {
-    h1: { fontSize: 22, fontWeight: "900", color: C.navy, marginTop: 8 },
+    h1: { fontSize: 22, fontFamily: F.heading, color: C.navy, marginTop: 8 },
     h2: { fontSize: 19, fontWeight: "800", color: C.navy, marginTop: 6 },
     h3: { fontSize: 17, fontWeight: "800", color: C.text, marginTop: 4 },
     p: { fontSize: 16, lineHeight: 25, color: C.text },

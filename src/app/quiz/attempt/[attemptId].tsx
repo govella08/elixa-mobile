@@ -4,15 +4,30 @@ import { router, useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Image } from "expo-image";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import Animated, { FadeInRight, useAnimatedStyle, withTiming } from "react-native-reanimated";
+import Animated, { cancelAnimation, FadeInRight, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { Button, ErrorText, Loading, st } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Question = { id: string; text: string; type: "MULTIPLE_CHOICE" | "TRUE_FALSE" | "FILL_BLANK" | "IMAGE_CHOICE" | "SHORT_ANSWER"; imageUrl: string | null; options: { id: string; text: string }[] };
 type Attempt = { questions: Question[]; existingAnswers: Record<string, string>; timeLimitSeconds: number | null };
+
+/** Time left; pulses red in the last minute, as in the original app. */
+function TimerBadge({ text, warning }: { text: string; warning: boolean }) {
+    const pulse = useSharedValue(1);
+    useEffect(() => {
+        if (warning) pulse.value = withRepeat(withSequence(withTiming(1.08, { duration: 500 }), withTiming(1, { duration: 500 })), -1);
+        else { cancelAnimation(pulse); pulse.value = 1; }
+    }, [warning, pulse]);
+    const style = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
+    return (
+        <Animated.View style={[{ paddingHorizontal: 12, paddingVertical: 5, borderRadius: 10, backgroundColor: warning ? "#FEF2F2" : C.lineSoft }, style]}>
+            <Text style={{ fontFamily: F.heading, fontSize: 16, color: warning ? C.bad : C.muted }}>⏱ {text}</Text>
+        </Animated.View>
+    );
+}
 
 const typed = (q: Question) => q.type === "FILL_BLANK" || q.type === "SHORT_ANSWER";
 
@@ -97,7 +112,7 @@ export default function TakeQuiz() {
             <View style={{ paddingHorizontal: 20, paddingTop: 8, gap: 10 }}>
                 <View style={[st.row, { justifyContent: "space-between" }]}>
                     <Pressable onPress={leave} hitSlop={10}><Text style={st.back}>✕ {t("Leave")}</Text></Pressable>
-                    {mm && <Text style={{ fontWeight: "900", fontSize: 16, color: left! <= 30 ? C.bad : C.navy }}>⏱ {mm}</Text>}
+                    {mm && <TimerBadge text={mm} warning={left! < 60} />}
                 </View>
                 {title ? <Text style={st.small} numberOfLines={1}>{title}</Text> : null}
                 <View style={{ height: 8, backgroundColor: C.lineSoft, borderRadius: 999, overflow: "hidden" }}>

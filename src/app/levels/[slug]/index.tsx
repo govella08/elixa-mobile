@@ -2,7 +2,7 @@ import { Pressable, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { Card, Loading, Screen, st } from "@/components/ui";
+import { Card, Empty, Loading, Screen, st } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
@@ -25,7 +25,9 @@ export default function LevelScreen() {
                     <Text style={{ color: C.navy }}>{t("📖 You are browsing {level} — this is not your registered level. Quizzes here won't count toward your leaderboard ranking.", { level: data?.level.name ?? "" })}</Text>
                 </Card>
             )}
-            {isLoading || !data ? <Loading /> : (
+            {isLoading || !data ? <Loading /> : data.level.subjects.length === 0 ? (
+                <Empty emoji="📚" title={t("No subjects yet")} text={t("There are no subjects available for {level} yet. Check back soon!", { level: data.level.name })} />
+            ) : (
                 <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
                     {data.level.subjects.map((s, i) => (
                         <Animated.View key={s.id} entering={FadeInDown.delay(i * 40).springify()} style={{ width: "48%", flexGrow: 1 }}>

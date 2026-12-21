@@ -6,7 +6,7 @@ import { Button, Card, ErrorText, Loading, Screen, st } from "@/components/ui";
 import { DifficultyBadge } from "@/components/DifficultyBadge";
 import { api, errorMessage } from "@/lib/api";
 import { useT } from "@/lib/i18n";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Lobby = {
     quiz: {
@@ -58,7 +58,7 @@ export default function QuizLobby() {
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
                 {facts.map((f, i) => (
                     <Card key={f.label} index={i} style={{ width: "47%", flexGrow: 1, alignItems: "center" }}>
-                        <Text style={{ fontSize: 20, fontWeight: "900", color: C.navy }}>{f.value}</Text>
+                        <Text style={{ fontSize: 20, fontFamily: F.heading, color: C.navy }}>{f.value}</Text>
                         <Text style={st.small}>{f.label}</Text>
                     </Card>
                 ))}

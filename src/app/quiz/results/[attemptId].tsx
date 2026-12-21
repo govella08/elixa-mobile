@@ -7,7 +7,8 @@ import { Button, Card, ErrorText, Loading, Screen, st } from "@/components/ui";
 import { Confetti } from "@/components/Confetti";
 import { api, errorMessage } from "@/lib/api";
 import { useT } from "@/lib/i18n";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
+import { useCountUp } from "@/lib/useCountUp";
 
 type Result = {
     quizId: string; quizSlug: string; subjectSlug: string; levelSlug: string; score: number; passed: boolean; earnedPoints: number; totalPoints: number;
@@ -24,27 +25,12 @@ function cheer(score: number, passed: boolean) {
     return { emoji: "🚀", title: "Every expert started here!", line: "Read the answers, then have another go. You can do it!" };
 }
 
-/** Counts up from 0 to the score. */
-function useCountUp(target: number, ms = 1100) {
-    const [n, setN] = useState(0);
-    useEffect(() => {
-        const start = Date.now();
-        const id = setInterval(() => {
-            const k = Math.min(1, (Date.now() - start) / ms);
-            setN(Math.round(target * (1 - Math.pow(1 - k, 3))));
-            if (k >= 1) clearInterval(id);
-        }, 30);
-        return () => clearInterval(id);
-    }, [target, ms]);
-    return n;
-}
-
 /** The score with a bouncing emoji and a glow ring that pulses. */
 function ScoreHero({ data }: { data: Result }) {
     const t = useT();
     const c = cheer(data.score, data.passed);
     const shown = useCountUp(data.score);
-    const accent = data.passed ? C.amber : "#818CF8";
+    const accent = data.passed ? C.amber : "#F87171";
 
     const bounce = useSharedValue(0);
     const glow = useSharedValue(1);
@@ -56,23 +42,26 @@ function ScoreHero({ data }: { data: Result }) {
     const glowStyle = useAnimatedStyle(() => ({ transform: [{ scale: glow.value }], opacity: 2.2 - glow.value * 1.6 }));
 
     return (
-        <Animated.View entering={ZoomIn.springify().damping(14)} style={{ backgroundColor: C.navy, borderRadius: 28, paddingVertical: 28, paddingHorizontal: 20, alignItems: "center", gap: 6, overflow: "hidden" }}>
+        <Animated.View entering={ZoomIn.springify().damping(14)} style={{ backgroundColor: data.passed ? C.navy : C.failHeader, borderRadius: 28, paddingVertical: 28, paddingHorizontal: 20, alignItems: "center", gap: 6, overflow: "hidden" }}>
             <Animated.Text style={[{ fontSize: 56 }, emojiStyle]}>{c.emoji}</Animated.Text>
             <View style={{ width: 150, height: 150, alignItems: "center", justifyContent: "center", marginVertical: 6 }}>
                 <Animated.View style={[{ position: "absolute", width: 150, height: 150, borderRadius: 75, backgroundColor: accent }, glowStyle]} />
                 <View style={{ width: 130, height: 130, borderRadius: 65, backgroundColor: "#fff", borderWidth: 6, borderColor: accent, alignItems: "center", justifyContent: "center" }}>
-                    <Text style={{ fontSize: 42, fontWeight: "900", color: C.navy }}>{shown}%</Text>
+                    <Text style={{ fontSize: 42, lineHeight: 50, fontFamily: F.heading, color: C.navy }}>{shown}%</Text>
+                    <Text style={{ fontSize: 12, fontWeight: "700", color: data.passed ? C.good : C.bad }}>{data.passed ? t("Passed ✓") : t("Failed ✗")}</Text>
                 </View>
             </View>
-            <Animated.Text entering={FadeInUp.delay(350)} style={{ fontSize: 24, fontWeight: "900", color: "#fff", textAlign: "center" }}>{t(c.title)}</Animated.Text>
+            <Animated.Text entering={FadeInUp.delay(350)} style={{ fontSize: 24, fontFamily: F.heading, color: "#fff", textAlign: "center" }}>{t(c.title)}</Animated.Text>
             <Animated.Text entering={FadeInUp.delay(500)} style={{ color: "#C7D2FE", textAlign: "center", lineHeight: 21 }}>{t(c.line)}</Animated.Text>
-            {!data.passed && <Animated.Text entering={FadeIn.delay(650)} style={{ color: "#A5B4FC", fontSize: 12 }}>{t("Pass mark is {n}%", { n: data.passingScore })}</Animated.Text>}
+            <Animated.Text entering={FadeIn.delay(650)} style={{ color: data.passed ? "#FCD34D" : "#FCA5A5", fontSize: 12, fontWeight: "600" }}>
+                {data.passed ? t("✓ Passed — pass mark was {n}%", { n: data.passingScore }) : t("✗ Failed — pass mark was {n}%", { n: data.passingScore })}
+            </Animated.Text>
             {data.xpEarned > 0 && (
                 <Animated.View entering={ZoomIn.delay(900).springify()} style={{ marginTop: 6, backgroundColor: C.amber, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 6 }}>
-                    <Text style={{ fontWeight: "900", color: C.navy }}>⚡ +{data.xpEarned} XP</Text>
+                    <Text style={{ fontFamily: F.heading, color: C.navy }}>⚡ +{data.xpEarned} XP</Text>
                 </Animated.View>
             )}
-            <Text style={{ color: "#A5B4FC", fontSize: 12, marginTop: 4 }} numberOfLines={1}>{data.quizTitle}</Text>
+            <Text style={{ color: "#C7D2FE", fontSize: 12, marginTop: 4 }} numberOfLines={1}>{data.quizTitle}</Text>
         </Animated.View>
     );
 }
@@ -132,7 +121,7 @@ export default function Results() {
                         { label: t("Time"), value: `${mins}:${String(secs).padStart(2, "0")}` },
                     ].map((f, i) => (
                         <Card key={f.label} index={i + 3} style={{ flex: 1, alignItems: "center" }}>
-                            <Text style={{ fontSize: 18, fontWeight: "900", color: C.navy }}>{f.value}</Text>
+                            <Text style={{ fontSize: 18, fontFamily: F.heading, color: C.navy }}>{f.value}</Text>
                             <Text style={st.small}>{f.label}</Text>
                         </Card>
                     ))}

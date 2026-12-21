@@ -3,6 +3,7 @@ import { Text } from "react-native";
 import { Button, Card, ErrorText, Field, Screen, st } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
 import { useT } from "@/lib/i18n";
+import { AuthHeader } from "@/components/AuthHeader";
 import { C } from "@/lib/theme";
 
 /** Sends a password reset link by email. */
@@ -27,7 +28,9 @@ export default function ForgotPassword() {
     }
 
     return (
-        <Screen title={t("Forgot password?")}>
+        <Screen dark>
+            <AuthHeader compact />
+            <Text style={[st.title, { color: "#fff", textAlign: "center" }]}>{t("Forgot password?")}</Text>
             {sent ? (
                 <Card style={{ backgroundColor: C.goodSoft }}>
                     <Text style={{ color: C.good, fontWeight: "700" }}>{t("If an account exists, a reset link has been sent.")}</Text>

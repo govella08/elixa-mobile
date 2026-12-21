@@ -5,7 +5,7 @@ import { HistoryNote } from "@/components/HistoryNote";
 import { api } from "@/lib/api";
 import { useT } from "@/lib/i18n";
 import { subjectEmoji } from "@/lib/subjectIcon";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Report = {
     historyDays: number | null; totalQuizzes: number; avgScore: number; passRate: number;
@@ -32,7 +32,7 @@ export default function StudentReport() {
                             { label: t("Pass rate"), value: `${data.passRate}%` },
                         ].map((s, i) => (
                             <Card key={s.label} index={i} style={{ flex: 1, alignItems: "center" }}>
-                                <Text style={{ fontSize: 20, fontWeight: "900", color: C.navy }}>{s.value}</Text>
+                                <Text style={{ fontSize: 20, fontFamily: F.heading, color: C.navy }}>{s.value}</Text>
                                 <Text style={st.small}>{s.label}</Text>
                             </Card>
                         ))}
@@ -53,7 +53,7 @@ export default function StudentReport() {
                                 <Card key={s.name} index={i}>
                                     <View style={[st.row, { justifyContent: "space-between" }]}>
                                         <Text style={[st.name, { flex: 1 }]}>{subjectEmoji(s.name, s.icon)} {s.name}</Text>
-                                        <Text style={{ fontSize: 18, fontWeight: "900", color: color(s.avg) }}>{s.avg}%</Text>
+                                        <Text style={{ fontSize: 18, fontFamily: F.heading, color: color(s.avg) }}>{s.avg}%</Text>
                                     </View>
                                     <View style={{ height: 8, backgroundColor: C.lineSoft, borderRadius: 999 }}>
                                         <View style={{ width: `${s.avg}%`, height: 8, backgroundColor: color(s.avg), borderRadius: 999 }} />

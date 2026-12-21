@@ -58,26 +58,26 @@ export default function SchoolRegister() {
 
     if (sent) {
         return (
-            <Screen title={t("Register your school")}>
+            <Screen dark title={t("Register your school")}>
                 <Text style={st.small}>{t("We've sent a 6-digit code to {phone}.", { phone })}</Text>
                 <Field label={t("Code from SMS")} value={code} onChangeText={(v) => setCode(v.replace(/\D/g, "").slice(0, 6))} keyboardType="number-pad" textContentType="oneTimeCode" autoFocus style={{ fontSize: 26, letterSpacing: 10, textAlign: "center", fontWeight: "800" }} />
                 <ErrorText>{error}</ErrorText>
                 <Button label={t("Register school")} busy={busy} disabled={code.length !== 6} onPress={() => post("verify")} />
-                <Text onPress={() => setSent(false)} style={{ color: C.indigo, fontWeight: "700", textAlign: "center" }}>{t("← Change details")}</Text>
+                <Text onPress={() => setSent(false)} style={{ color: C.amber, fontWeight: "700", textAlign: "center" }}>{t("← Change details")}</Text>
             </Screen>
         );
     }
 
     const regions = Object.keys(data?.districts ?? {});
     return (
-        <Screen title={t("Register your school")}>
+        <Screen dark title={t("Register your school")}>
             <Text style={st.small}>{t("Start free today. Elixa verifies every school, and you can use it while we do.")}</Text>
             <Field label={t("School name")} value={schoolName} onChangeText={setSchoolName} placeholder={t("e.g. Azania Secondary School")} />
-            <Text style={st.label}>{t("Level")}</Text>
+            <Text style={[st.label, { color: C.faint, fontWeight: "500" }]}>{t("Level")}</Text>
             <View style={[st.row, { flexWrap: "wrap" }]}>
                 {TYPES.map(([v, label]) => <Pill key={v} label={t(label)} active={type === v} onPress={() => setType(v)} />)}
             </View>
-            <Text style={st.label}>{t("Region")}</Text>
+            <Text style={[st.label, { color: C.faint, fontWeight: "500" }]}>{t("Region")}</Text>
             {isLoading ? <Loading /> : (
                 <View style={[st.row, { flexWrap: "wrap" }]}>
                     {regions.map((r) => <Pill key={r} label={r} active={region === r} onPress={() => { setRegion(r); setDistrict(""); }} />)}
@@ -85,7 +85,7 @@ export default function SchoolRegister() {
             )}
             {region ? (
                 <Animated.View entering={FadeIn} style={{ gap: 8 }}>
-                    <Text style={st.label}>{t("District")}</Text>
+                    <Text style={[st.label, { color: C.faint, fontWeight: "500" }]}>{t("District")}</Text>
                     <View style={[st.row, { flexWrap: "wrap" }]}>
                         {(data?.districts[region] ?? []).map((d) => <Pill key={d} label={d} active={district === d} onPress={() => setDistrict(d)} />)}
                     </View>

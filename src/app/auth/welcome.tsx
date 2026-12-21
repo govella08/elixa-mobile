@@ -6,7 +6,7 @@ import Animated, { FadeInDown, FadeInUp } from "react-native-reanimated";
 import Logo from "@/components/Logo";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import { useT } from "@/lib/i18n";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 const ROLES = [
     { key: "student", emoji: "🎒", title: "Student", hint: "Join your class or practise on your own", href: "/auth/student" },
@@ -28,7 +28,7 @@ export default function Welcome() {
                 </View>
 
                 <Animated.View entering={FadeInUp.duration(500)} style={{ marginTop: 24, gap: 10 }}>
-                    <Text style={{ fontSize: 34, fontWeight: "900", color: "#fff", lineHeight: 40 }}>{t("Learn more, score higher.")}</Text>
+                    <Text style={{ fontSize: 34, fontFamily: F.heading, color: "#fff", lineHeight: 40 }}>{t("Learn more, score higher.")}</Text>
                     <Text style={{ fontSize: 16, color: "#C7D2FE", lineHeight: 23 }}>{t("Quizzes for every level and subject, with progress that parents and teachers can follow.")}</Text>
                 </Animated.View>
 

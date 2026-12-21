@@ -5,6 +5,7 @@ import { Button, ErrorText, Field, Screen, st } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth";
 import { useT } from "@/lib/i18n";
+import { AuthHeader } from "@/components/AuthHeader";
 import { C } from "@/lib/theme";
 
 /** Email and password sign-in (students with an email account, and older accounts). */
@@ -31,14 +32,16 @@ export default function SignIn() {
     }
 
     return (
-        <Screen title={t("Welcome back")}>
+        <Screen dark>
+            <AuthHeader compact />
+            <Text style={[st.title, { color: "#fff", textAlign: "center" }]}>{t("Welcome back")}</Text>
             <Text style={st.small}>{t("Sign in to continue learning.")}</Text>
             <Field label={t("Email address")} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" textContentType="emailAddress" />
             <Field label={t("Password")} value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" textContentType="password" />
             <ErrorText>{error}</ErrorText>
             <Button label={t("Sign in")} busy={busy} disabled={!email.trim() || !password} onPress={submit} />
-            <Text onPress={() => router.push("/auth/forgot-password")} style={{ color: C.indigo, fontWeight: "700", textAlign: "center", marginTop: 6 }}>{t("Forgot password?")}</Text>
-            <Text onPress={() => router.push("/auth/sign-up")} style={{ color: C.indigo, fontWeight: "700", textAlign: "center" }}>{t("Create a student account")}</Text>
+            <Text onPress={() => router.push("/auth/forgot-password")} style={{ color: C.amber, fontWeight: "700", textAlign: "center", marginTop: 6 }}>{t("Forgot password?")}</Text>
+            <Text onPress={() => router.push("/auth/sign-up")} style={{ color: C.amber, fontWeight: "700", textAlign: "center" }}>{t("Create a student account")}</Text>
         </Screen>
     );
 }

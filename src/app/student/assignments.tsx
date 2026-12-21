@@ -5,7 +5,7 @@ import { Card, Loading, Screen, st } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useLocaleStore, useT } from "@/lib/i18n";
 import { subjectEmoji } from "@/lib/subjectIcon";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Row = { id: string; dueDate: string | null; className: string; quiz: { id: string; slug: string; title: string; subject: string; icon: string | null }; score: number | null; attemptId: string | null };
 type Data = { overdue: Row[]; active: Row[]; completed: Row[]; dueSoonBefore: string };
@@ -24,7 +24,7 @@ export default function Assignments() {
                 <Text style={st.small}>{subjectEmoji(a.quiz.subject, a.quiz.icon)} {a.quiz.subject} · {a.className}</Text>
                 <View style={[st.row, { justifyContent: "space-between" }]}>
                     <Text style={[st.name, { flex: 1 }]}>{a.quiz.title}</Text>
-                    {a.score !== null && <Text style={{ fontWeight: "900", color: a.score >= 50 ? C.good : C.bad }}>{a.score}%</Text>}
+                    {a.score !== null && <Text style={{ fontFamily: F.heading, color: a.score >= 50 ? C.good : C.bad }}>{a.score}%</Text>}
                 </View>
                 {a.dueDate && kind !== "completed" && (
                     <Text style={{ fontSize: 12, fontWeight: "700", color: kind === "overdue" ? C.bad : soon ? C.warn : C.muted }}>

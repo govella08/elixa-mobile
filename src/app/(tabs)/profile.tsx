@@ -1,16 +1,16 @@
-import { Alert, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
-import { Image } from "expo-image";
 import { useQuery } from "@tanstack/react-query";
+import { AccountSection } from "@/components/AccountSection";
+import { ProfileHeader } from "@/components/ProfileHeader";
 import { Card, Loading, Screen, st } from "@/components/ui";
 import LanguageSwitch from "@/components/LanguageSwitch";
-import { api, errorMessage } from "@/lib/api";
-import { useAuthStore } from "@/lib/auth";
+import { api } from "@/lib/api";
 import { useChildMode } from "@/lib/childMode";
 import { openManual } from "@/lib/help";
 import { useT } from "@/lib/i18n";
 import { usePlanLabel } from "@/lib/plan";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Profile = {
     user: { name: string | null; email: string | null; image: string | null; xp: number; streak: number; createdAt: string; educationLevel: { name: string } | null; gradeLevel: { name: string } | null };
@@ -21,29 +21,10 @@ type Profile = {
 /** Stats, badges, plan, language, help and account actions. */
 export default function ProfileTab() {
     const t = useT();
-    const signOut = useAuthStore((s) => s.signOut);
     const childMode = useChildMode((s) => !!s.active);
     const planLabel = usePlanLabel();
     const { data, isLoading, refetch, isRefetching } = useQuery<Profile>({ queryKey: ["profile"], queryFn: async () => (await api.get("/api/mobile/profile")).data });
 
-    function deleteAccount() {
-        Alert.alert(t("Delete your account?"), t("This removes your account, scores and progress for good. It cannot be undone."), [
-            { text: t("Cancel"), style: "cancel" },
-            {
-                text: t("Delete"),
-                style: "destructive",
-                onPress: async () => {
-                    try {
-                        await api.delete("/api/mobile/profile/delete");
-                        await signOut();
-                        router.replace("/");
-                    } catch (e) {
-                        Alert.alert(t(errorMessage(e, "Something went wrong")));
-                    }
-                },
-            },
-        ]);
-    }
 
     const menu = [
         { emoji: "⭐", label: planLabel ?? t("Plans"), go: () => router.push("/plans") },
@@ -58,13 +39,12 @@ export default function ProfileTab() {
         <Screen back={false} onRefresh={() => void refetch()} refreshing={isRefetching}>
             {isLoading || !data ? <Loading /> : (
                 <>
-                    <View style={{ alignItems: "center", gap: 6 }}>
-                        {data.user.image
-                            ? <Image source={{ uri: data.user.image }} style={{ width: 84, height: 84, borderRadius: 42 }} />
-                            : <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: C.navy, alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#fff", fontSize: 32, fontWeight: "900" }}>{(data.user.name ?? "?").charAt(0).toUpperCase()}</Text></View>}
-                        <Text style={st.title}>{data.user.name}</Text>
-                        <Text style={st.small}>{[data.user.educationLevel?.name, data.user.gradeLevel?.name].filter(Boolean).join(" · ") || data.user.email}</Text>
-                    </View>
+                    <ProfileHeader
+                        name={data.user.name}
+                        image={data.user.image}
+                        subline={[data.user.educationLevel?.name, data.user.gradeLevel?.name].filter(Boolean).join(" · ") || data.user.email}
+                        queryKey={["profile"]}
+                    />
                     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
                         {[
                             { label: t("XP"), value: `⚡ ${data.user.xp}` },
@@ -75,7 +55,7 @@ export default function ProfileTab() {
                             { label: t("Pass rate"), value: `${data.stats.passRate}%` },
                         ].map((s, i) => (
                             <Card key={s.label} index={i} style={{ width: "30%", flexGrow: 1, alignItems: "center", paddingVertical: 12 }}>
-                                <Text style={{ fontSize: 17, fontWeight: "900", color: C.navy }}>{s.value}</Text>
+                                <Text style={{ fontSize: 17, fontFamily: F.heading, color: C.navy }}>{s.value}</Text>
                                 <Text style={st.small}>{s.label}</Text>
                             </Card>
                         ))}
@@ -83,11 +63,13 @@ export default function ProfileTab() {
                     {data.badges.length > 0 && (
                         <>
                             <Text style={st.section}>{t("Badges")}</Text>
-                            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-                                {data.badges.map((b) => (
-                                    <View key={b.id} style={{ backgroundColor: C.amberSoft, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8 }}>
-                                        <Text style={{ fontWeight: "700", color: C.navy }}>{b.icon ?? "🏅"} {b.name}</Text>
-                                    </View>
+                            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+                                {data.badges.map((b, i) => (
+                                    <Card key={b.id} index={i} style={{ width: "47%", flexGrow: 1, alignItems: "center", gap: 4 }}>
+                                        <Text style={{ fontSize: 30 }}>{b.icon ?? "🏅"}</Text>
+                                        <Text style={[st.name, { textAlign: "center" }]}>{b.name}</Text>
+                                        {b.description ? <Text style={[st.small, { textAlign: "center" }]}>{b.description}</Text> : null}
+                                    </Card>
                                 ))}
                             </View>
                         </>
@@ -105,16 +87,7 @@ export default function ProfileTab() {
                     </Pressable>
                 ))}
             </Card>
-            {!childMode && (
-                <>
-                <Pressable onPress={async () => { await signOut(); router.replace("/"); }} style={{ padding: 14, alignItems: "center" }}>
-                    <Text style={{ color: C.indigo, fontWeight: "800" }}>{t("Sign out")}</Text>
-                </Pressable>
-                <Pressable onPress={deleteAccount} style={{ padding: 8, alignItems: "center" }}>
-                    <Text style={{ color: C.bad, fontSize: 13 }}>{t("Delete my account")}</Text>
-                </Pressable>
-                </>
-            )}
+            {!childMode && <AccountSection />}
         </Screen>
     );
 }

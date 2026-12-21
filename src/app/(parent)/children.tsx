@@ -6,7 +6,7 @@ import { Button, Card, Loading, Pill, Screen, st } from "@/components/ui";
 import { ChildAvatar } from "@/components/ChildAvatar";
 import { api } from "@/lib/api";
 import { useT } from "@/lib/i18n";
-import { C } from "@/lib/theme";
+import { C, F } from "@/lib/theme";
 
 type Child = { linkId: string; verified: boolean; id: string; name: string | null; email: string | null; image: string | null; xp: number; streak: number; attemptCount: number; educationLevel: string | null; gradeLevel: string | null };
 type Progress = { child: { id: string; name: string | null; gradeLevel: string | null }; total: number; avg: number; passRate: number; thisWeek: number; lastWeek: number; trend: number | null; avgMinutes: number; subjects: { name: string; attempts: number; avg: number }[] };
@@ -51,7 +51,7 @@ export default function ParentChildren() {
                     <Card key={p.child.id} index={i}>
                         <View style={[st.row, { justifyContent: "space-between" }]}>
                             <Text style={[st.name, { flex: 1 }]}>{p.child.name}</Text>
-                            <Text style={{ fontSize: 18, fontWeight: "900", color: color(p.avg) }}>{p.avg}%</Text>
+                            <Text style={{ fontSize: 18, fontFamily: F.heading, color: color(p.avg) }}>{p.avg}%</Text>
                         </View>
                         <Text style={st.small}>
                             {t("{n} this week", { n: p.thisWeek })} · {t("{n} last week", { n: p.lastWeek })} · {t("Pass rate")} {p.passRate}% · {t("about {n} min a quiz", { n: p.avgMinutes })}
@@ -78,7 +78,7 @@ export default function ParentChildren() {
                             <Text style={st.name}>{r.name}</Text>
                             <Text style={st.small}>{t("#{rank} of {total} students", { rank: r.globalRank, total: r.totalStudents })}{r.gradeRank && r.gradeLevel ? ` · ${t("#{rank} in {grade}", { rank: r.gradeRank, grade: r.gradeLevel })}` : ""}</Text>
                         </View>
-                        <Text style={{ fontWeight: "900", color: C.navy }}>⚡ {r.xp}</Text>
+                        <Text style={{ fontFamily: F.heading, color: C.navy }}>⚡ {r.xp}</Text>
                     </Card>
                 ))
             )}
