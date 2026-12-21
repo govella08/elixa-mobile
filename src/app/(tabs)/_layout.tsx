@@ -26,7 +26,7 @@ export default function StudentTabs() {
                 tabBarLabelStyle: { fontSize: 11, fontWeight: "700" },
             }}
         >
-            <Tabs.Screen name="dashboard" options={{ title: t("Dashboard"), tabBarIcon: icon("home") }} />
+            <Tabs.Screen name="dashboard" options={{ title: t("Home"), tabBarIcon: icon("home") }} />
             <Tabs.Screen name="browse" options={{ title: t("Browse"), tabBarIcon: icon("search") }} />
             <Tabs.Screen name="reading" options={{ title: t("Reading"), tabBarIcon: icon("book") }} />
             <Tabs.Screen name="self-test" options={{ href: higherEd ? undefined : null, title: t("Self-test"), tabBarIcon: icon("sparkles") }} />

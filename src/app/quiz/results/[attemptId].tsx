@@ -72,6 +72,8 @@ export default function Results() {
     const { attemptId, timeUp } = useLocalSearchParams<{ attemptId: string; timeUp?: string }>();
     const { data, isLoading } = useQuery<Result>({ queryKey: ["results", attemptId], queryFn: async () => (await api.get(`/api/mobile/results/${attemptId}`)).data });
     const [reviewing, setReviewing] = useState(false);
+    // Retry or review — not both: once the answers have been seen, Retry stays hidden.
+    const [reviewed, setReviewed] = useState(false);
     const [retrying, setRetrying] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [explained, setExplained] = useState<Record<string, string>>({});
@@ -130,10 +132,10 @@ export default function Results() {
                 {error && <ErrorText>{error}</ErrorText>}
                 <Animated.View entering={FadeInDown.delay(700).springify()} style={{ gap: 10 }}>
                     <View style={{ flexDirection: "row", gap: 10 }}>
-                        {!reviewing && <Button label={t("Retry")} variant="amber" busy={retrying} onPress={retry} style={{ flex: 1 }} />}
+                        {!reviewed && <Button label={t("Retry")} variant="amber" busy={retrying} onPress={retry} style={{ flex: 1 }} />}
                         <Button label={t("Browse more")} onPress={() => router.push(`/levels/${data.levelSlug}/${data.subjectSlug}`)} style={{ flex: 1 }} />
                     </View>
-                    <Button label={reviewing ? t("Hide answers") : t("Review answers")} variant="quiet" onPress={() => setReviewing((r) => !r)} />
+                    <Button label={reviewing ? t("Hide answers") : t("Review answers")} variant="quiet" onPress={() => { setReviewed(true); setReviewing((r) => !r); }} />
                 </Animated.View>
 
                 {reviewing && data.questions.map((q, i) => {

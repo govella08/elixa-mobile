@@ -153,7 +153,7 @@ export default function TakeQuiz() {
             <View style={{ flexDirection: "row", gap: 10, padding: 20, paddingTop: 8 }}>
                 <Button label={t("← Previous")} variant="quiet" disabled={index === 0} onPress={() => setIndex((i) => i - 1)} style={{ flex: 1 }} />
                 {last
-                    ? <Button label={t("Submit")} variant="amber" busy={busy} onPress={confirmSubmit} style={{ flex: 1 }} />
+                    ? <Button label={t("Submit")} busy={busy} onPress={confirmSubmit} style={{ flex: 1 }} />
                     : <Button label={t("Next →")} onPress={() => setIndex((i) => i + 1)} style={{ flex: 1 }} />}
             </View>
         </SafeAreaView>

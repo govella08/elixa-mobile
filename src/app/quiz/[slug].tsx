@@ -70,7 +70,7 @@ export default function QuizLobby() {
                 </Card>
             )}
             {error && <ErrorText>{error}</ErrorText>}
-            <Button label={data.existingAttemptId ? t("Continue quiz") : data.attemptCount > 0 ? t("Try again") : t("Start quiz")} variant="amber" busy={busy} onPress={start} />
+            <Button label={data.existingAttemptId ? t("Continue quiz") : data.attemptCount > 0 ? t("Try again") : t("Start quiz")} variant={!data.existingAttemptId && data.attemptCount > 0 ? "amber" : "primary"} busy={busy} onPress={start} />
         </Screen>
     );
 }

@@ -45,7 +45,7 @@ function Podium({ top, youLabel }: { top: Entry[]; youLabel: string }) {
 /** This week, all time, or one subject (hidden when no subject has scores). Only quizzes at your own level count. */
 export default function Leaderboard() {
     const t = useT();
-    const [tab, setTab] = useState<string>("weekly");
+    const [tab, setTab] = useState<string>("global");
     const { data, isLoading, refetch, isRefetching } = useQuery<Board>({ queryKey: ["leaderboard"], queryFn: async () => (await api.get("/api/mobile/leaderboard")).data });
 
     const entries = !data ? [] : tab === "weekly" ? data.weekly : tab === "global" ? data.global : data.subjects.find((s) => s.id === tab)?.entries ?? [];
@@ -55,8 +55,8 @@ export default function Leaderboard() {
     return (
         <Screen back={false} title={t("Leaderboard")} subtitle={t("Only quizzes at your own level count.")} onRefresh={() => void refetch()} refreshing={isRefetching}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-                <Pill label={t("This week")} active={tab === "weekly"} onPress={() => setTab("weekly")} />
                 <Pill label={t("All time")} active={tab === "global"} onPress={() => setTab("global")} />
+                <Pill label={t("This week")} active={tab === "weekly"} onPress={() => setTab("weekly")} />
                 {data?.subjects.map((s) => <Pill key={s.id} label={`${subjectEmoji(s.name, s.icon)} ${s.name}`} active={tab === s.id} onPress={() => setTab(s.id)} />)}
             </ScrollView>
 

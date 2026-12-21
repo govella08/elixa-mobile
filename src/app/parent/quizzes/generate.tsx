@@ -81,7 +81,7 @@ export default function GenerateQuiz() {
                 </View>
             )}
             {error && <ErrorText>{error}</ErrorText>}
-            <Button label={busy ? t("Writing your quiz… this can take a minute") : t("✨ Generate quiz")} variant="amber" busy={busy} disabled={!ready} onPress={generate} />
+            <Button label={busy ? t("Writing your quiz… this can take a minute") : t("✨ Generate quiz")} busy={busy} disabled={!ready} onPress={generate} />
             <Text style={st.small}>{t("The quiz is saved as a draft. Check the questions, then publish it so your children can take it.")}</Text>
         </Screen>
     );

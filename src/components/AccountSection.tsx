@@ -19,7 +19,7 @@ export function AccountSection() {
     const t = useT();
     const locale = useLocaleStore((s) => s.locale);
     const signOut = useAuthStore((s) => s.signOut);
-    const { data: check } = useQuery<Check>({ queryKey: ["delete-check"], queryFn: async () => (await api.get("/api/mobile/profile/delete")).data });
+    const { data: check, isError, refetch, isFetching } = useQuery<Check>({ queryKey: ["delete-check"], queryFn: async () => (await api.get("/api/mobile/profile/delete")).data, retry: 1 });
     const [proving, setProving] = useState(false);
     const [secret, setSecret] = useState("");
     const [codeSent, setCodeSent] = useState(false);
@@ -91,6 +91,12 @@ export function AccountSection() {
                     {warnings.map((w) => <Text key={w} style={{ color: "#991B1B", lineHeight: 20 }}>• {w}</Text>)}
                 </View>
                 {check?.blockerMessage ? <Text style={{ color: C.warn, fontWeight: "700" }}>{t(check.blockerMessage)}</Text> : null}
+                {isError && (
+                    <Text style={{ color: C.warn, fontWeight: "600" }}>
+                        {t("We couldn't check your account right now.")}{" "}
+                        <Text onPress={() => void refetch()} style={{ color: C.indigo, textDecorationLine: "underline" }}>{isFetching ? "…" : t("Try again")}</Text>
+                    </Text>
+                )}
                 <Button label={t("Delete my account")} variant="danger" disabled={!check || !!check.blocker || !check.method} onPress={askSure} />
             </Card>
 

@@ -467,4 +467,5 @@ export const sw: Record<string, string> = {
     "Could not upload the photo. Try again.": "Imeshindikana kupakia picha. Jaribu tena.",
     "Only image files are allowed": "Picha tu ndizo zinaruhusiwa",
     "Image must be under 5MB": "Picha lazima iwe chini ya MB 5",
+    "We couldn't check your account right now.": "Hatukuweza kukagua akaunti yako kwa sasa.",
 };

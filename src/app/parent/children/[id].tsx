@@ -81,7 +81,7 @@ export default function ChildDetail() {
 
             <View style={{ flexDirection: "row", gap: 10 }}>
                 <Button label={t("🪪 Login card")} variant="quiet" onPress={() => router.push(`/parent/card/${c.id}`)} style={{ flex: 1 }} />
-                <Button label={t("📱 Hand over")} variant="amber" busy={busy && !pinFor} onPress={() => (hasPhone ? handOver() : setPinFor(true))} style={{ flex: 1 }} />
+                <Button label={t("📱 Hand over")} busy={busy && !pinFor} onPress={() => (hasPhone ? handOver() : setPinFor(true))} style={{ flex: 1 }} />
             </View>
             <Text style={st.small}>{t("\"Hand over\" opens the app as {name} on this phone. To come back, you'll need {code}.", { name: c.name ?? "", code: hasPhone ? t("the last 4 digits of your phone number") : t("a 4-digit PIN you choose now") })}</Text>
             {error && !pinFor && <ErrorText>{error}</ErrorText>}

@@ -20,7 +20,7 @@ export default function ParentQuizzes() {
     return (
         <Screen back={false} title={t("My quizzes")} onRefresh={() => { void refetch(); void marking.refetch(); }} refreshing={isRefetching}>
             <AiAllowanceBox />
-            <Button label={t("✨ Make a quiz with AI")} variant="amber" onPress={() => router.push("/parent/quizzes/generate")} />
+            <Button label={t("✨ Make a quiz with AI")} onPress={() => router.push("/parent/quizzes/generate")} />
             {toMark > 0 && (
                 <Card onPress={() => router.push("/parent/marking")} style={{ backgroundColor: C.indigoSoft, borderColor: "#C7D2FE" }}>
                     <Text style={{ fontWeight: "800", color: C.navy }}>✍️ {t("{n} answers waiting for you to mark", { n: toMark })} ›</Text>
